@@ -1,558 +1,355 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+
+<!--google console line-->
+  <meta name="google-site-verification" content="6FW_1AFLfswHMiN0LNbDyLdQhz4HhoJHKriEdgmnKsg" />
+
+<!--google Analytics code-->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6DFH8B3LX7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6DFH8B3LX7');
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>لوحة تحكم خشبيكو</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%233E2723'/%3E%3Ccircle cx='50' cy='50' r='33' fill='none' stroke='%23C9A876' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='20' fill='none' stroke='%23C9A876' stroke-width='4'/%3E%3C/svg%3E">
+
+<!-- Basic SEO -->
+<title>خشبيكو | أدوات ومنتجات للحياة اليومية</title>
+<meta name="description" content="خشبيكو متجر للمنتجات والأدوات العملية للمنزل والمكتب والهدايا.">
+<meta name="author" content="خشبيكو">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph (Facebook / WhatsApp / LinkedIn) -->
+<meta property="og:title" content="خشبيكو | أدوات ومنتجات للحياة اليومية">
+<meta property="og:description" content="تسوّق أدوات ومنتجات عملية للمنزل والمكتب والهدايا من خشبيكو.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="خشبيكو">
+
+<!-- رابط الصفحة الرئيسية -->
+<meta property="og:url" content="https://torchman22.github.io/khashbiko.com/">
+
+<!-- صورة معاينة الموقع عند مشاركة الرابط -->
+<meta property="og:image" content="https://torchman22.github.io/khashbiko.com/assets/images/main_image/main-pic.jpeg">
+<!--<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">-->
+<meta property="og:image:alt" content="خشبيكو - متجر أدوات ومنتجات متنوعة">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="خشبيكو | أدوات ومنتجات للحياة اليومية">
+<meta name="twitter:description" content="تسوّق أدوات ومنتجات عملية للمنزل والمكتب والهدايا من خشبيكو.">
+<meta name="twitter:image" content="https://torchman22.github.io/khashbiko.com/assets/images/main_image/main-pic.jpeg">
+
+<!-- Theme -->
+<meta name="theme-color" content="#FFFFFF">
+
+<link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=6">
-<link rel="stylesheet" href="assets/admin.css">
+<link rel="stylesheet" href="assets/css/style.css">
+
 </head>
-<body class="admin-body">
+<body>
 
-<!-- ===== شاشة الدخول ===== -->
-<div class="login-screen" id="loginScreen">
-  <form class="login-card" id="loginForm">
-    <svg class="login-rings" viewBox="0 0 60 60" width="52" height="52" aria-hidden="true">
-      <circle cx="30" cy="30" r="27" fill="#3E2723"/>
-      <circle cx="30" cy="30" r="20" fill="none" stroke="#C9A876" stroke-width="2"/>
-      <circle cx="30" cy="30" r="13" fill="none" stroke="#C9A876" stroke-width="2"/>
-      <circle cx="30" cy="30" r="6" fill="#C9A876"/>
-    </svg>
-    <h1>لوحة تحكم خشبيكو</h1>
-    <p class="login-sub">مساحة خاصة بصاحب المتجر لإدارة المنتجات والإعدادات</p>
-    <label class="login-field">
-      كلمة المرور
-      <input type="password" id="loginPassword" placeholder="اكتب كلمة المرور" autocomplete="current-password" required>
-    </label>
-    <button type="submit" class="btn btn-primary btn-block">دخول</button>
-    <p class="login-error" id="loginError"></p>
-    <p class="login-hint">كلمة المرور الافتراضية موجودة في ملف <code>admin/assets/admin-config.js</code> — غيّرها فورًا. راجع دليل-لوحة-التحكم.txt لمعرفة حدود هذه الحماية.</p>
-  </form>
-</div>
+<!-- ===== Header ===== -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo">
+      <svg class="logo-rings" viewBox="0 0 60 60" width="42" height="42" aria-hidden="true"><rect x="3" y="3" width="54" height="54" rx="16" fill="#303030"/><path d="M17 23h26l3 24H14z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M23 23v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="logo-text">خشبيكو<small>KHASHBIKO</small></span>
+    </a>
 
-<!-- ===== لوحة التحكم ===== -->
-<div class="admin-shell" id="adminShell" hidden>
-
-  <header class="admin-header">
-    <div class="admin-header-inner">
-      <span class="logo-text">خشبيكو<small>لوحة التحكم</small></span>
-      <div class="admin-header-actions">
-        <a href="../index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-small-pad">عرض الموقع</a>
-        <button type="button" class="btn btn-ghost btn-small-pad" id="logoutBtn">تسجيل خروج</button>
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-panel-header">
+        <span class="logo-text">خشبيكو<small>KHASHBIKO</small></span>
+        <button class="icon-btn" id="closeMenu" aria-label="إغلاق القائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
-    </div>
-    <nav class="admin-tabs" id="adminTabs">
-      <button type="button" class="admin-tab active" data-tab="products">المنتجات</button>
-      <button type="button" class="admin-tab" data-tab="categories">الفئات</button>
-      <button type="button" class="admin-tab" data-tab="announce">الشريط الإعلاني</button>
-      <button type="button" class="admin-tab" data-tab="settings">الإعدادات</button>
-      <button type="button" class="admin-tab" data-tab="export">الحفظ والتصدير</button>
+      <div class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="#about">من نحن</a>
+        <a href="#how-to-order">كيف تطلب؟</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+      <div class="nav-panel-footer">
+        <a href="#" data-whatsapp-link target="_blank" rel="noopener" class="btn btn-primary btn-block">تواصل عبر واتساب</a>
+        <div class="social-icons">
+          <a href="#" data-social="facebook" aria-label="فيسبوك">f</a>
+          <a href="#" data-social="instagram" aria-label="انستغرام">ig</a>
+          <a href="#" data-social="tiktok" aria-label="تيك توك">tt</a>
+        </div>
+      </div>
     </nav>
-  </header>
 
-  <main class="admin-main">
-    <div class="container">
-
-      <!-- ===== تبويب المنتجات ===== -->
-      <section class="admin-panel active" id="panelProducts">
-        <div class="panel-toolbar">
-          <div class="search-bar admin-search">
-            <span class="search-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-            </span>
-            <input type="search" id="productAdminSearch" placeholder="ابحث في منتجاتك...">
-          </div>
-          <button type="button" class="btn btn-primary" id="addProductBtn">+ إضافة منتج جديد</button>
-        </div>
-        <div class="admin-table-wrap">
-          <table class="admin-table" id="productsTable">
-            <thead>
-              <tr>
-                <th>المنتج</th>
-                <th>الفئات</th>
-                <th>السعر</th>
-                <th>الحالة</th>
-                <th>إجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="productsTableBody"></tbody>
-          </table>
-        </div>
-        <p class="admin-empty" id="productsEmptyState" hidden>لا توجد منتجات بعد. اضغط "إضافة منتج جديد" للبدء.</p>
-      </section>
-
-      <!-- ===== تبويب الفئات ===== -->
-      <section class="admin-panel" id="panelCategories">
-        <div class="panel-toolbar">
-          <p class="panel-hint">الفئات هي الهاشتاجات اللي المنتجات بتتصنف تحتها، وبتظهر كفلاتر للعميل فوق قسم المنتجات.</p>
-          <button type="button" class="btn btn-primary" id="addCategoryBtn">+ إضافة فئة جديدة</button>
-        </div>
-        <div class="admin-table-wrap">
-          <table class="admin-table" id="categoriesTable">
-            <thead>
-              <tr>
-                <th>الفئة</th>
-                <th>المعرف</th>
-                <th>عدد المنتجات</th>
-                <th>إجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="categoriesTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ===== تبويب الشريط الإعلاني ===== -->
-      <section class="admin-panel" id="panelAnnounce">
-        <p class="panel-hint">شريط رسائل قصيرة (عروض، إشعارات) يظهر أعلى الموقع تحت الهيدر مباشرة.</p>
-
-        <div class="announce-preview-wrap">
-          <p class="live-preview-label">معاينة مباشرة</p>
-          <div class="announce-bar" id="previewAnnounceBar" hidden>
-            <div class="announce-inner">
-              <div class="announce-viewport">
-                <div class="announce-track" id="previewAnnounceTrack"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <form class="admin-form settings-form" id="announceSettingsForm">
-          <label class="toggle-row">
-            <span>إظهار الشريط الإعلاني</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="anEnabled" checked>
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-
-          <div class="form-row">
-            <label>
-              نوع العرض
-              <select id="anMode">
-                <option value="animated">متحرك</option>
-                <option value="static">ثابت (يتبدل كل فترة)</option>
-              </select>
-            </label>
-            <label id="anDirectionWrap">
-              اتجاه الحركة
-              <select id="anDirection">
-                <option value="rtl">من اليمين إلى اليسار</option>
-                <option value="ltr">من اليسار إلى اليمين</option>
-              </select>
-            </label>
-            <label id="anAlignWrap" hidden>
-              مكان ظهور الإعلان
-              <select id="anAlign">
-                <option value="start">البداية (يمين)</option>
-                <option value="center">المنتصف</option>
-                <option value="end">النهاية (يسار)</option>
-              </select>
-            </label>
-          </div>
-
-          <div class="form-row">
-            <label id="anSpeedWrap">
-              سرعة الحركة
-              <select id="anSpeed">
-                <option value="slow">بطيئة</option>
-                <option value="medium">متوسطة</option>
-                <option value="fast">سريعة</option>
-                <option value="custom">مخصصة</option>
-              </select>
-            </label>
-            <label id="anCustomSpeedWrap" hidden>
-              سرعة مخصصة (بكسل/ثانية)
-              <input type="number" id="anCustomSpeed" min="5" step="5" value="60">
-            </label>
-          </div>
-
-          <div class="form-row">
-            <label>
-              لون الخلفية
-              <input type="color" id="anBgColor" value="#3E2723">
-            </label>
-            <label>
-              لون النص
-              <input type="color" id="anTextColor" value="#FFFDF9">
-            </label>
-          </div>
-          <div class="form-row">
-            <label>
-              لون العناصر (الإيموجي وغيره)
-              <input type="color" id="anAccentColor" value="#C9A876">
-            </label>
-            <label>
-              استدارة الحواف (بكسل)
-              <input type="number" id="anRadius" min="0" max="999" value="999">
-            </label>
-          </div>
-
-          <div class="form-row">
-            <label>
-              حجم النص (بكسل)
-              <input type="number" id="anTextSize" min="10" max="24" value="14">
-            </label>
-            <label>
-              وزن النص
-              <select id="anTextWeight">
-                <option value="normal">عادي</option>
-                <option value="bold">عريض</option>
-              </select>
-            </label>
-          </div>
-          <div class="form-row">
-            <label>
-              حجم الإيموجي (بكسل)
-              <input type="number" id="anEmojiSize" min="10" max="32" value="16">
-            </label>
-            <label>
-              حجم الصورة (بكسل)
-              <input type="number" id="anImageSize" min="10" max="60" value="20">
-            </label>
-          </div>
-
-          <button type="submit" class="btn btn-primary">حفظ إعدادات الشريط</button>
-        </form>
-
-        <hr class="field-divider">
-
-        <div class="panel-toolbar">
-          <p class="panel-hint">الرسائل اللي بتظهر جوا الشريط، بترتيب ظهورها.</p>
-          <button type="button" class="btn btn-primary" id="addAnnouncementBtn">+ إضافة إعلان</button>
-        </div>
-        <div class="announcements-list" id="announcementsList"></div>
-      </section>
-
-      <!-- ===== تبويب الإعدادات ===== -->
-      <section class="admin-panel" id="panelSettings">
-        <p class="panel-hint">هذه الإعدادات تتحكم في رقم الواتساب، العملة، وبيانات التواصل الظاهرة في كل الموقع.</p>
-        <form class="admin-form settings-form" id="settingsForm">
-          <div class="form-grid">
-            <label>
-              رقم الواتساب (بصيغة دولية، بدون + وبدون صفر البداية)
-              <input type="text" id="cfgWhatsapp" placeholder="201000000000" dir="ltr">
-            </label>
-            <label>
-              رمز العملة
-              <input type="text" id="cfgCurrency" placeholder="ج.م">
-            </label>
-            <label>
-              رقم الهاتف الظاهر للعملاء
-              <input type="text" id="cfgPhone" placeholder="+20 100 000 0000" dir="ltr">
-            </label>
-            <label>
-              البريد الإلكتروني
-              <input type="email" id="cfgEmail" placeholder="hello@khashbiko.com" dir="ltr">
-            </label>
-            <label class="span-2">
-              العنوان
-              <input type="text" id="cfgAddress" placeholder="القاهرة، مصر">
-            </label>
-            <label>
-              رابط فيسبوك
-              <input type="url" id="cfgFacebook" placeholder="https://facebook.com/..." dir="ltr">
-            </label>
-            <label>
-              رابط انستجرام
-              <input type="url" id="cfgInstagram" placeholder="https://instagram.com/..." dir="ltr">
-            </label>
-            <label>
-              رابط تيك توك
-              <input type="url" id="cfgTiktok" placeholder="https://tiktok.com/@..." dir="ltr">
-            </label>
-            <label class="span-2">
-              رابط استقبال فورم التواصل (اختياري — Formspree أو مشابه)
-              <input type="url" id="cfgFormAction" placeholder="https://formspree.io/f/xxxxxxx" dir="ltr">
-            </label>
-            <label class="span-2">
-              رابط استقبال تقييمات العملاء (اختياري — ينفع نفس الرابط فوق أو رابط منفصل)
-              <input type="url" id="cfgReviewFormAction" placeholder="https://formspree.io/f/yyyyyyy" dir="ltr">
-            </label>
-          </div>
-          <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
-        </form>
-      </section>
-
-      <!-- ===== تبويب الحفظ والتصدير ===== -->
-      <section class="admin-panel" id="panelExport">
-        <div class="export-notice">
-          <h3>ليه محتاج "أصدّر" وأرفع بدل ما يتحفظ لوحده؟</h3>
-          <p>موقع خشبيكو موقع ثابت (Static) من غير قاعدة بيانات أو سيرفر خلفي — وده اللي بيخليه سريع وسهل الاستضافة على أي مكان.
-          التعديلات اللي بتعملها هنا بتتحفظ في متصفحك فقط (كمسودة عمل)، ولازم "تصدّرها" كملف وترفعه على استضافتك
-          عشان تظهر لكل زوار الموقع. التفاصيل الكاملة في ملف <code>دليل-لوحة-التحكم.txt</code>.</p>
-        </div>
-
-        <div class="export-cards">
-          <div class="export-card">
-            <h4>1) ملف المنتجات والفئات</h4>
-            <p>يحتوي كل منتجاتك وفئاتك الحالية بنفس تنسيق الملف الأصلي.</p>
-            <button type="button" class="btn btn-primary btn-block" id="exportProductsBtn">⬇ تنزيل products-data.js</button>
-          </div>
-          <div class="export-card">
-            <h4>2) ملف الإعدادات</h4>
-            <p>رقم الواتساب، العملة، بيانات التواصل وروابط السوشيال ميديا.</p>
-            <button type="button" class="btn btn-primary btn-block" id="exportConfigBtn">⬇ تنزيل config.js</button>
-          </div>
-          <div class="export-card">
-            <h4>3) ملف الشريط الإعلاني</h4>
-            <p>إعدادات الشريط الإعلاني وكل الإعلانات المضافة.</p>
-            <button type="button" class="btn btn-primary btn-block" id="exportAnnouncementsBtn">⬇ تنزيل announcements-data.js</button>
-          </div>
-        </div>
-
-        <ol class="export-steps">
-          <li>اضغط زر التنزيل المناسب فوق — هينزل الملف باسمه الصحيح جاهزًا للرفع.</li>
-          <li>افتح مدير الملفات في استضافتك وادخل مجلد <code>assets/js</code>.</li>
-          <li>ارفع الملف الجديد فوق القديم بنفس الاسم (استبدال).</li>
-          <li>افتح موقعك وتأكد إن التعديلات ظهرت.</li>
-        </ol>
-
-        <div class="export-footer">
-          <p class="draft-status" id="draftStatus">لا توجد تعديلات محفوظة محليًا بعد.</p>
-          <button type="button" class="btn btn-ghost" id="resetDraftBtn">استرجاع النسخة الحالية من الموقع</button>
-        </div>
-      </section>
-
+    <div class="header-actions"><button type="button" class="customer-account-btn" id="customerAccountBtn">حسابي</button>
+      <button class="cart-btn" id="cartBtn" aria-label="فتح سلة المشتريات">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.7L21 8H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-  </main>
+  </div>
+</header>
+
+
+<!-- ===== Hero ===== -->
+<div class="hero2" id="home">
+  <!-- صورة البانر الرئيسية -->
+  <div class="hero-banner" aria-hidden="true">
+    <img
+      src="assets/images/hero_image/hero-image.png"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+    >
+    <div class="hero-banner-overlay"></div>
+  </div>
+    
 </div>
 
-<!-- ===== نافذة إضافة/تعديل منتج ===== -->
-<div class="modal-overlay" id="adminModalOverlay"></div>
-<div class="admin-modal admin-modal-lg" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
-  <div class="admin-modal-header">
-    <h3 id="productModalTitle">إضافة منتج جديد</h3>
-    <button type="button" class="icon-btn" id="closeProductModal" aria-label="إغلاق">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+<!-- ===== الشريط الإعلاني (يُملأ ويُعرض تلقائيًا من assets/js/announcements-data.js) ===== -->
+<div class="announce-bar" id="announceBar" hidden>
+  <div class="announce-inner">
+    <div class="announce-viewport">
+      <div class="announce-track" id="announceTrack"></div>
+    </div>
   </div>
-  <div class="admin-modal-body two-col">
-    <form class="admin-form" id="productForm">
-      <input type="hidden" id="fldProductId">
-
-      <label>
-        اسم المنتج
-        <input type="text" id="fldName" required placeholder="مثال: صينية تقديم خشب الزان">
-      </label>
-
-      <div class="form-row">
-        <label>
-          السعر الحالي
-          <input type="number" id="fldPrice" min="0" step="0.01" required placeholder="450">
-        </label>
-        <label>
-          السعر قبل الخصم (اختياري)
-          <input type="number" id="fldOldPrice" min="0" step="0.01" placeholder="اتركه فارغًا لو مفيش خصم">
-        </label>
+</div>
+  
+<!-- ===== Hero ===== -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">متجر خشبيكو</p>
+      <h1 id="heroTitle">اكتشف أدوات <span>تسهّل يومك</span></h1>
+      <p class="hero-text">تسوّق أدوات ومنتجات عملية للبيت والمكتب والهدايا. تصفّح التفاصيل واختر ما يناسب احتياجاتك.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-primary">تسوّق المنتجات</a>
+        <a href="#how-to-order" class="btn btn-ghost">كيف تطلب؟</a>
       </div>
+    </div>
+  </div>
+</section>
 
-      <label>
-        الفئات (يمكن اختيار أكثر من واحدة)
-        <span class="checkbox-grid" id="fldCategories"></span>
-      </label>
+<!-- ===== Categories (تُبنى تلقائيًا من ملف products-data.js) ===== -->
+<section class="categories">
+  <div class="container">
+    <div class="section-head">
+      
+      <h2>اتصفح حسب القسم</h2>
+    </div>
+    <div class="cat-grid" id="categoryGrid">
+      <!-- تُملأ تلقائيًا بواسطة app.js من PRODUCT_CATEGORIES -->
+    </div>
+  </div>
+</section>
 
-      <label>
-        الوصف
-        <textarea id="fldDescription" rows="3" placeholder="وصف قصير وواضح للمنتج"></textarea>
-        <span class="field-hint">وصف قصير (سطر أو سطرين) بيظهر بشكل أوضح في الكروت.</span>
-      </label>
+<!-- ===== Products (تُبنى تلقائيًا من ملف products-data.js) ===== -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-head">
+      
+      <h2>منتجاتنا</h2>
+     <!--<p class="section-sub">لإضافة أو تعديل منتج، افتح ملف <code>assets/js/products-data.js</code></p>-->
+    </div>
 
-      <div class="form-row">
-        <label>
-          الأيقونة البديلة (تظهر لو مفيش صورة)
-          <select id="fldIcon"></select>
-        </label>
-        <label>
-          الشارة (اختياري)
-          <input type="text" id="fldBadge" placeholder="مثال: جديد">
-        </label>
-      </div>
-      <div class="badge-presets" id="badgePresets"></div>
-
-      <label class="toggle-row">
-        <span>متوفر للبيع</span>
-        <span class="toggle-switch">
-          <input type="checkbox" id="fldInStock" checked>
-          <span class="toggle-slider"></span>
+    <div class="products-toolbar">
+      <div class="search-bar">
+        <span class="search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         </span>
-      </label>
-
-      <hr class="field-divider">
-
-      <label>
-        صورة المنتج
-        <input type="file" id="fldImageFile" accept="image/*">
-      </label>
-      <div class="image-tools" id="imageTools" hidden>
-        <img id="imagePreview" class="image-preview" alt="معاينة الصورة">
-        <div class="image-tools-actions">
-          <button type="button" class="btn btn-small" id="downloadImageBtn">⬇ تنزيل الصورة بالاسم الصحيح</button>
-          <span class="field-hint">نزّل الصورة بهذا الاسم، وارفعها لمجلد <code>assets/images/products</code> عن طريق مدير الملفات.</span>
-        </div>
+        <input type="search" id="productSearch" placeholder="ابحث عن منتج بالاسم...">
       </div>
-      <label>
-        مسار الصورة في الموقع
-        <input type="text" id="fldImagePath" placeholder="assets/images/products/p001.jpg" dir="ltr">
-        <span class="field-hint">يتم تعبئته تلقائيًا عند اختيار صورة، أو اكتبه يدويًا لو الصورة مرفوعة بالفعل.</span>
-      </label>
-
-      <hr class="field-divider">
-
-      <label>
-        رابط فيديو المنتج (اختياري — يوتيوب / Vimeo / رابط ملف مباشر)
-        <input type="url" id="fldVideo" placeholder="https://youtube.com/watch?v=..." dir="ltr">
-      </label>
-      <div class="video-preview-wrap" id="videoPreviewWrap" hidden>
-        <div class="video-preview" id="videoPreview"></div>
+      <div class="filter-pills" id="categoryFilters">
+        <!-- تُملأ تلقائيًا بواسطة app.js -->
       </div>
+    </div>
 
-      <hr class="field-divider">
+    <div class="product-grid" id="productGrid">
+      <!-- تُملأ تلقائيًا بواسطة app.js من PRODUCTS -->
+    </div>
+  </div>
+</section>
 
+<!-- ===== About ===== -->
+<section class="about" id="about">
+  <div class="container about-inner">
+    <div class="about-text">
+      <p class="eyebrow">عن المتجر</p>
+      <h2>خشبيكو للتسوّق اليومي</h2>
+      <p>نقدّم مجموعة متنوعة من المنتجات العملية لتجد ما يناسب استخدامك في المنزل أو المكتب. يمكنك الاطلاع على الصور والمواصفات قبل إضافة المنتج إلى السلة.</p>
+    </div>
+    <div class="about-points">
+      <div class="point"><strong>تصفّح الأقسام</strong><span>اعثر على المنتجات حسب الفئة</span></div>
+      <div class="point"><strong>تفاصيل واضحة</strong><span>شاهد الصور والمواصفات المتاحة</span></div>
+      <div class="point"><strong>طلب بالدفع عند الاستلام</strong><span>راجع طلبك وأرسله إلى المتجر</span></div>
+    </div>
+  </div>
+</section>
+<!-- ===== How to order ===== -->
+<section class="reviews order-guide" id="how-to-order">
+  <div class="container">
+    <div class="section-head"><h2>كيف تطلب؟</h2></div>
+    <div class="review-grid">
+      <div class="review-card"><strong>01</strong><h3>اختر منتجك</h3><p>تصفّح الأقسام وافتح صفحة المنتج للاطلاع على تفاصيله.</p></div>
+      <div class="review-card"><strong>02</strong><h3>أضف للسلة</h3><p>حدّد الكمية وأضف المنتجات التي تريدها إلى سلتك.</p></div>
+      <div class="review-card"><strong>03</strong><h3>أكّد طلبك</h3><p>أرسل طلبك واختر الدفع عند الاستلام، وسيتواصل معك المتجر لتأكيده.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="contact" id="contact">
+  <div class="container contact-inner">
+    <div class="contact-info">
+      
+      <h2>تواصل معنا</h2>
+      <p>عندك استفسار عن منتج أو طلبك؟ تواصل معنا عبر القنوات المتاحة.</p>
+      <ul class="contact-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8 9.9a16 16 0 006 6l1.4-1.3a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.8 2z"/></svg>
+          <span dir="ltr" id="infoPhone">+20 100 000 0000</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
+          <span dir="ltr" id="infoEmail">hello@khashbiko.com</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="infoAddress">القاهرة، مصر</span>
+        </li>
+      </ul>
+    </div>
+
+    <form class="contact-form" id="contactForm">
       <label>
-        معرض الصور الإضافية (اختياري)
-        <span class="field-hint">صور إضافية غير الصورة الرئيسية، بتظهر في معرض صفحة تفاصيل المنتج فقط.</span>
+        الاسم
+        <input type="text" name="name" required placeholder="اسمك بالكامل">
       </label>
-      <div class="gallery-list" id="galleryList"></div>
-      <button type="button" class="btn btn-small" id="addGalleryImageBtn">+ إضافة صورة للمعرض</button>
-
-      <hr class="field-divider">
-
       <label>
-        المواصفات (اختياري)
-        <span class="field-hint">مثل الخامة، المقاس، اللون، الوزن — بتظهر في صفحة تفاصيل المنتج فقط. لو مفيش مواصفات، القسم مش هيظهر للعميل.</span>
+        رقم الهاتف
+        <input type="tel" name="phone" required placeholder="01xxxxxxxxx">
       </label>
-      <div class="specs-list" id="specsList"></div>
-      <button type="button" class="btn btn-small" id="addSpecBtn">+ إضافة مواصفة</button>
-
-      <hr class="field-divider">
-
       <label>
-        تقييمات العملاء المنشورة (اختياري)
-        <span class="field-hint">تقييمات راجعتها ووافقت عليها بنفسك (وصلتك بالإيميل من فورم صفحة المنتج، أو جمعتها من مصدر تاني). دي اللي بتظهر لكل زوار الموقع.</span>
+        رسالتك
+        <textarea name="message" rows="4" required placeholder="اكتب طلبك أو استفسارك هنا"></textarea>
       </label>
-      <div class="reviews-list" id="reviewsList"></div>
-      <button type="button" class="btn btn-small" id="addReviewBtn">+ إضافة تقييم</button>
-
-      <a href="#" id="viewFullPageLink" class="view-full-page-link" target="_blank" rel="noopener" hidden>🔗 عرض صفحة المنتج كاملة</a>
+      <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+      <p class="form-note" id="formNote"></p>
     </form>
-
-    <aside class="live-preview">
-      <p class="live-preview-label">معاينة مباشرة</p>
-      <div class="live-preview-frame" id="livePreviewFrame"></div>
-    </aside>
   </div>
-  <div class="admin-modal-footer">
-    <button type="button" class="btn btn-ghost" id="cancelProductBtn">إلغاء</button>
-    <button type="submit" form="productForm" class="btn btn-primary" id="saveProductBtn">حفظ المنتج</button>
-  </div>
-</div>
+</section>
 
-<!-- ===== نافذة إضافة/تعديل فئة ===== -->
-<div class="admin-modal" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
-  <div class="admin-modal-header">
-    <h3 id="categoryModalTitle">إضافة فئة جديدة</h3>
-    <button type="button" class="icon-btn" id="closeCategoryModal" aria-label="إغلاق">
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-text">خشبيكو<small>KHASHBIKO</small></span>
+      <p>متجر للمنتجات والأدوات اليومية المتنوعة.</p>
+    </div>
+    <div class="footer-links">
+      <h4>روابط سريعة</h4>
+      <a href="#home">الرئيسية</a>
+      <a href="#products">المنتجات</a>
+      <a href="#about">من نحن</a>
+      <a href="#contact">تواصل معنا</a>
+    </div>
+    <div class="footer-social">
+      <h4>تابعنا</h4>
+      <div class="social-icons">
+        <a href="#" data-social="facebook" aria-label="فيسبوك">f</a>
+        <a href="#" data-social="instagram" aria-label="انستغرام">ig</a>
+        <a href="#" data-social="tiktok" aria-label="تيك توك">tt</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> خشبيكو. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<!-- ===== Floating WhatsApp (الرقم من assets/js/config.js) ===== -->
+<a href="#" data-whatsapp-link target="_blank" rel="noopener" class="whatsapp-float" aria-label="تواصل عبر واتساب">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.51 3.62 1.4 5.13L2 22l5.13-1.5a9.9 9.9 0 004.9 1.28h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.06a8.1 8.1 0 01-4.14-1.13l-.3-.18-3.05.89.9-2.96-.2-.31a8.1 8.1 0 01-1.24-4.36c0-4.48 3.65-8.13 8.14-8.13 4.48 0 8.13 3.65 8.13 8.14 0 4.48-3.65 8.14-8.13 8.14zm4.46-6.09c-.24-.12-1.44-.71-1.66-.8-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.96-.14.16-.28.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.5.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.62 4.15 3.67.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg>
+</a>
+
+<!-- ===== Cart Drawer ===== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="سلة المشتريات">
+  <div class="cart-drawer-header">
+    <h3>سلة المشتريات</h3>
+    <button class="icon-btn" id="closeCart" aria-label="إغلاق السلة">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <div class="admin-modal-body">
-    <form class="admin-form" id="categoryForm">
-      <input type="hidden" id="catFldId">
-      <label>
-        اسم الفئة (الاسم الظاهر للعميل)
-        <input type="text" id="catFldLabel" required placeholder="مثال: أطفال">
-      </label>
-      <label>
-        المعرف بالإنجليزي (اختياري)
-        <input type="text" id="catFldSlug" placeholder="سيُنشأ تلقائيًا لو تركته فارغًا" dir="ltr">
-        <span class="field-hint">حروف إنجليزية صغيرة وأرقام وشرطات فقط، بدون مسافات.</span>
-      </label>
-      <label>
-        الأيقونة
-        <select id="catFldIcon"></select>
-      </label>
-    </form>
+  <div class="cart-items" id="cartItems"></div>
+  <section class="cart-order-history" id="cartOrderHistory" aria-label="الطلبات الحالية"><details><summary>الطلبات الحالية <span class="cart-order-count" id="cartOrderCount">0</span></summary><div id="cartOrderList" class="cart-order-list"></div></details></section><div class="cart-footer">
+    <div class="cart-total"><span>الإجمالي</span><strong id="cartTotal">0 ج.م</strong></div>
+    <button class="btn btn-primary btn-block" id="checkoutBtn" disabled>مراجعة الطلب</button>
+    <p class="cart-hint">راجع بيانات التوصيل ووسيلة الدفع ثم أرسل الطلب للمتجر.</p>
+    <p class="form-note" id="cartEmptyNote"></p>
   </div>
-  <div class="admin-modal-footer">
-    <button type="button" class="btn btn-ghost" id="cancelCategoryBtn">إلغاء</button>
-    <button type="submit" form="categoryForm" class="btn btn-primary">حفظ الفئة</button>
-  </div>
-</div>
+</aside>
 
-<!-- ===== نافذة إضافة/تعديل إعلان ===== -->
-<div class="admin-modal" id="announcementModal" role="dialog" aria-modal="true" aria-labelledby="announcementModalTitle">
-  <div class="admin-modal-header">
-    <h3 id="announcementModalTitle">إضافة إعلان</h3>
-    <button type="button" class="icon-btn" id="closeAnnouncementModal" aria-label="إغلاق">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+<!-- ===== Quick View Modal ===== -->
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="quick-view-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+  <button class="icon-btn modal-close" id="closeQuickView" aria-label="إغلاق">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="qv-media-wrap">
+    <div class="qv-media" id="qvMedia"></div>
+    <div class="qv-media-toggle" id="qvMediaToggle" hidden>
+      <button type="button" class="media-toggle-btn active" data-mode="image">الصورة</button>
+      <button type="button" class="media-toggle-btn" data-mode="video">الفيديو</button>
+    </div>
   </div>
-  <div class="admin-modal-body">
-    <form class="admin-form" id="announcementForm">
-      <input type="hidden" id="anFldId">
-      <label>
-        نص الإعلان
-        <input type="text" id="anFldText" required placeholder="مثال: عروض خاصة لفترة محدودة">
-      </label>
-      <div class="form-row">
-        <label>
-          إيموجي (اختياري)
-          <input type="text" id="anFldEmoji" placeholder="🎉" maxlength="4">
-        </label>
-        <label>
-          رابط عند الضغط (اختياري)
-          <input type="text" id="anFldLink" placeholder="index.html#products" dir="ltr">
-        </label>
+  <div class="qv-body">
+    <div class="qv-tags" id="qvTags"></div>
+    <h3 id="qvTitle"></h3>
+    <p id="qvDesc"></p>
+    <div class="qv-price" id="qvPrice"></div>
+    <div class="qv-qty-row">
+      <span>الكمية</span>
+      <div class="qty-stepper">
+        <button class="qty-btn" id="qvMinus" type="button" aria-label="تقليل الكمية">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+        </button>
+        <span id="qvQty">1</span>
+        <button class="qty-btn" id="qvPlus" type="button" aria-label="زيادة الكمية">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
       </div>
-
-      <label>
-        صورة صغيرة (اختياري)
-        <input type="file" id="anFldImageFile" accept="image/*">
-      </label>
-      <div class="image-tools" id="anImageTools" hidden>
-        <img id="anImagePreview" class="image-preview" alt="معاينة الصورة">
-        <div class="image-tools-actions">
-          <button type="button" class="btn btn-small" id="anDownloadImageBtn">⬇ تنزيل الصورة بالاسم الصحيح</button>
-          <span class="field-hint">ارفعها لمجلد <code>assets/images/announcements</code> بعد التنزيل.</span>
-        </div>
-      </div>
-      <label>
-        مسار الصورة
-        <input type="text" id="anFldImagePath" placeholder="assets/images/announcements/a1.jpg" dir="ltr">
-      </label>
-
-      <label class="toggle-row">
-        <span>الإعلان مفعّل</span>
-        <span class="toggle-switch">
-          <input type="checkbox" id="anFldEnabled" checked>
-          <span class="toggle-slider"></span>
-        </span>
-      </label>
-    </form>
-  </div>
-  <div class="admin-modal-footer">
-    <button type="button" class="btn btn-ghost" id="cancelAnnouncementBtn">إلغاء</button>
-    <button type="submit" form="announcementForm" class="btn btn-primary">حفظ الإعلان</button>
+    </div>
+    <button class="btn btn-primary btn-block" id="qvAddCart" type="button">أضف للسلة</button>
+    <a href="#" id="qvFullLink" class="qv-full-link">عرض صفحة المنتج كاملة ←</a>
   </div>
 </div>
 
 <!-- Toast -->
 <div class="toast" id="toast"></div>
 
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/icons.js"></script>
-<script src="../assets/js/media-utils.js"></script>
-<script src="../assets/js/products-data.js"></script>
-<script src="../assets/js/announcements-data.js"></script>
-<script src="../assets/js/announcement-bar.js"></script>
-<script src="assets/admin-config.js"></script>
-<script src="assets/admin.js"></script>
+<!-- ملفات البيانات والإعدادات (رتّبها بهذا الترتيب دائمًا) -->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/media-utils.js"></script>
+<script src="assets/js/products-data.js"></script>
+<script src="assets/js/announcements-data.js"></script>
+<script src="assets/js/announcement-bar.js"></script>
+<script src="assets/js/site-common.js"></script>
+<script src="assets/js/customer-checkout.js"></script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>
-
