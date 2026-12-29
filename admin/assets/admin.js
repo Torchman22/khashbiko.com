@@ -402,6 +402,7 @@
     return {
       id: $("fldProductId").value || "preview",
       name: $("fldName").value,
+      soldCount: $("fldSoldCount").value === "" ? null : Math.max(0, Math.floor(Number($("fldSoldCount").value) || 0)),
       price: parseFloat($("fldPrice").value) || 0,
       oldPrice: $("fldOldPrice").value ? parseFloat($("fldOldPrice").value) : null,
       categories: categories,
@@ -669,6 +670,7 @@
     $("productModalTitle").textContent = product ? "تعديل منتج" : "إضافة منتج جديد";
     $("fldProductId").value = product ? product.id : "";
     $("fldName").value = product ? product.name : "";
+    $("fldSoldCount").value = product && product.soldCount != null ? product.soldCount : "";
     $("fldPrice").value = product ? product.price : "";
     $("fldOldPrice").value = product && product.oldPrice ? product.oldPrice : "";
     $("fldDescription").value = product ? (product.description || "") : "";
@@ -761,6 +763,7 @@
     var productData = {
       id: id,
       name: name,
+      soldCount: $("fldSoldCount").value === "" ? null : Math.max(0, Math.floor(Number($("fldSoldCount").value) || 0)),
       price: price,
       oldPrice: oldPriceVal && oldPriceVal > 0 ? oldPriceVal : null,
       categories: categories,
@@ -1259,6 +1262,7 @@
       lines.push("    id: " + JSON.stringify(p.id) + ",");
       lines.push("    name: " + JSON.stringify(p.name) + ",");
       lines.push("    price: " + Number(p.price) + ",");
+      lines.push("    soldCount: " + (p.soldCount == null ? "null" : Number(p.soldCount)) + ",");
       lines.push("    oldPrice: " + (p.oldPrice ? Number(p.oldPrice) : "null") + ",");
       lines.push("    categories: " + JSON.stringify(p.categories || []) + ",");
       lines.push("    description: " + JSON.stringify(p.description || "") + ",");

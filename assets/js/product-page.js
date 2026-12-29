@@ -489,7 +489,9 @@ function renderReviews(product) {
       .filter(function (entry) { return !isDuplicateOfOfficial(entry.review, officialReviews); });
 
     if (officialReviews.length === 0 && localReviews.length === 0) {
-      ratingWrap.hidden = true;
+      ratingWrap.hidden = false;
+      document.getElementById("pdStars").textContent = starsHtml(0);
+      document.getElementById("pdRatingCount").textContent = "(0 تقييم)";
       body.innerHTML =
         '<div class="pd-reviews-empty">' +
           "<p>لسه معندناش تقييمات على هذا المنتج.</p>" +
@@ -541,7 +543,9 @@ function renderReviews(product) {
         '<div class="pd-reviews-list">' + localHtml + officialHtml + "</div>";
     } else {
       // مفيش تقييمات رسمية لسه، بس فيه تقييم/تقييمات محلية قيد المراجعة
-      ratingWrap.hidden = true;
+      ratingWrap.hidden = false;
+      document.getElementById("pdStars").textContent = starsHtml(0);
+      document.getElementById("pdRatingCount").textContent = "(0 تقييم)";
       body.innerHTML =
         '<p class="pd-reviews-empty-sub" style="margin-bottom:16px;">تقييمك وصل لصاحب المتجر وهيظهر لباقي الزوار بعد المراجعة.</p>' +
         '<div class="pd-reviews-list">' + localHtml + "</div>";

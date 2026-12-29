@@ -1774,3 +1774,30 @@ body,.site-header{background:#fff;}
 .cart-order-card summary{font-size:.88rem;}
 .cart-order-card p{white-space:pre-line;font-size:.88rem;margin:8px 0 0;}
 .cart-cancel-order{margin-top:10px;padding:6px 12px;font-size:.85rem;}
+/* Sales, favorites and sharing */
+.pd-sales-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px;color:var(--ink-soft);}
+.pd-sales-meta .pd-rating{margin:0;}
+.pd-sales-divider{color:#8b8b8b;}
+.pd-sold-count{font-size:.9rem;}
+.product-tools{position:absolute;top:12px;left:12px;display:flex;gap:8px;z-index:5;direction:ltr;}
+.product-tool-btn,.favorites-header-btn{
+ display:grid;place-items:center;width:40px;height:40px;border:1px solid #e1e1e1;
+ border-radius:50%;background:#fff;color:#252525;box-shadow:0 2px 8px #0002;cursor:pointer;
+}
+.product-tool-btn svg,.favorites-header-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.product-tool-btn.is-favorite{color:#dc2626;}
+.product-tool-btn.is-favorite svg{fill:#dc2626;stroke:#dc2626;}
+.favorites-header-btn{width:40px;height:40px;box-shadow:none;background:transparent;border:0;position:relative;}
+.favorites-header-count{position:absolute;top:0;right:0;background:#dc2626;color:#fff;border-radius:20px;font-size:10px;min-width:16px;text-align:center;}
+.share-wrap{position:relative;}
+.product-share-menu{position:absolute;top:46px;left:0;min-width:165px;direction:rtl;background:#fff;border:1px solid #ddd;border-radius:10px;box-shadow:0 6px 22px #0002;overflow:hidden;}
+.product-share-menu a,.product-share-menu button{display:block;width:100%;text-align:start;padding:10px 14px;border:0;border-bottom:1px solid #eee;background:#fff;color:#292929;font:500 .95rem 'Tajawal',sans-serif;cursor:pointer;}
+.product-share-menu a:hover,.product-share-menu button:hover{background:#f3f3f3;}
+.favorites-dialog{direction:rtl;width:min(480px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid #ddd;border-radius:16px;padding:20px;background:#fff;color:#252525;}
+.favorites-dialog::backdrop{background:#0007;}
+.favorites-dialog-head,.favorites-item{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.favorites-dialog-head button,.favorites-item button{border:0;background:transparent;cursor:pointer;color:#555;font:700 1rem 'Tajawal',sans-serif;}
+.favorites-item{padding:12px 0;border-top:1px solid #eee;}
+.favorites-item a{display:flex;align-items:center;gap:10px;font-weight:700;}
+.favorites-item img{width:54px;height:54px;object-fit:contain;border-radius:8px;background:#f4f4f4;}
+@media(max-width:600px){.product-tools{top:8px;left:8px;}.product-tool-btn{width:36px;height:36px;}}
