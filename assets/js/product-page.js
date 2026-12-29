@@ -38,7 +38,7 @@
 
   // ------------------------------------------------------------------
   // معرض الصور
-  // ------------------------------------------------------------------
+  // ------------------------------------------------------------------ 
   function renderGallery(product) {
   galleryImages = [product.image]
     .concat(product.images || [])
@@ -103,6 +103,7 @@ function getYouTubeEmbedUrl(url) {
 
  function setMainImage(index) {
   galleryIndex = index;
+  updateMobileCount();
 
   var img = document.getElementById("pdMainImg");
   var video = document.getElementById("pdMainVideo");
@@ -152,6 +153,10 @@ function getYouTubeEmbedUrl(url) {
     var src = item;
 
     if (src) {
+      img.onload = function () {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !img.animate) return;
+        img.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+      };
       img.src = src;
       img.alt = currentProduct.name;
       img.hidden = false;
@@ -174,93 +179,181 @@ function getYouTubeEmbedUrl(url) {
   });
 }                                                                                        
 
+var thumbRailObserver = null;
+
+function revealActiveThumb(index) {
+  var viewport = document.getElementById("pdThumbViewport");
+  var thumb = document.querySelector('.pd-thumb[data-index="' + index + '"]');
+  if (!viewport || !thumb || !viewport.clientHeight) return;
+  var viewRect = viewport.getBoundingClientRect();
+  var thumbRect = thumb.getBoundingClientRect();
+  if (thumbRect.top < viewRect.top) {
+    viewport.scrollTop -= viewRect.top - thumbRect.top;
+  } else if (thumbRect.bottom > viewRect.bottom) {
+    viewport.scrollTop += thumbRect.bottom - viewRect.bottom;
+  }
+  
+}
+
 function renderThumbs() {
   var wrap = document.getElementById("pdThumbs");
-
-  if (galleryImages.length <= 1) {
+  var rail = document.getElementById("pdThumbRail");
+  var viewport = document.getElementById("pdThumbViewport");
+  var gallery = rail.closest(".pd-gallery");
+  var hasRail = galleryImages.length > 1;
+  rail.hidden = !hasRail;
+  document.getElementById("pdStageNav").hidden = !hasRail;
+  gallery.classList.toggle("has-rail", hasRail);
+  if (!hasRail) {
     wrap.innerHTML = "";
-    wrap.hidden = true;
     return;
   }
 
-  wrap.hidden = false;
-
   wrap.innerHTML = galleryImages.map(function (item, i) {
-
-    // فيديو
+    var active = i === galleryIndex;
     if (item && typeof item === "object" && item.type === "video") {
-      return `
-        <button
-          type="button"
-          class="pd-thumb pd-video-thumb${i === 0 ? " active" : ""}"
-          data-index="${i}"
-          aria-label="عرض فيديو المنتج">
-
-          <div class="pd-video-thumb-inner">
-            <span class="pd-video-play">▶</span>
-            <span class="pd-video-text">فيديو</span>
-          </div>
-
-        </button>
-      `;
+      return '<button type="button" class="pd-thumb pd-video-thumb' + (active ? ' active' : '') +
+        '" data-index="' + i + '" aria-label="عرض فيديو المنتج">' +
+        '<span class="pd-video-thumb-inner"><span class="pd-video-play">▶</span>' +
+        '<span class="pd-video-text">فيديو</span></span></button>';
     }
-
-    // صورة
-    return `
-      <button
-        type="button"
-        class="pd-thumb${i === 0 ? " active" : ""}"
-        data-index="${i}">
-
-        <img src="${item}" alt="">
-
-      </button>
-    `;
-
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "pd-thumb" + (active ? " active" : "");
+    button.dataset.index = i;
+    button.setAttribute("aria-label", "عرض الصورة " + (i + 1));
+    var image = document.createElement("img");
+    image.alt = "";
+    image.src = item;
+    button.appendChild(image);
+    return button.outerHTML;
   }).join("");
 
   wrap.querySelectorAll(".pd-thumb").forEach(function (btn) {
-
-    btn.addEventListener("click", function () {
-      setMainImage(parseInt(btn.dataset.index, 10));
+    btn.addEventListener("pointerenter", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var index = Number(btn.dataset.index);
+      if (index !== galleryIndex && typeof galleryImages[index] === "string") setMainImage(index);
     });
-
+    btn.addEventListener("click", function () {
+      var index = Number(btn.dataset.index);
+      setMainImage(index);
+      revealActiveThumb(index);
+    });
     var img = btn.querySelector("img");
-
-    if (img) {
-      img.addEventListener("error", function () {
-        btn.style.display = "none";
-      });
-    }
-
+    if (img) img.addEventListener("error", function () {
+      btn.remove();
+      
+    });
   });
-}                                                                                       
 
- function openLightbox() {
+  requestAnimationFrame(function () { revealActiveThumb(galleryIndex); });
+}
+function updateMobileCount() {
+  var count = document.getElementById("pdMobileCount");
+  if (!count) return;
+  count.hidden = galleryImages.length < 2;
+  count.textContent = (galleryIndex + 1) + "/" + galleryImages.length;
+}
+
+function renderLightboxContent() {
   var item = galleryImages[galleryIndex];
-
-  // لا تفتح الـ Lightbox إذا كان العنصر فيديو
-  if (!item || (typeof item === "object" && item.type === "video")) {
-    return;
+  var img = document.getElementById("pdLightboxImg");
+  var video = document.getElementById("pdLightboxVideo");
+  var count = document.getElementById("pdLightboxCount");
+  video.innerHTML = "";
+  video.hidden = true;
+  img.hidden = true;
+  if (item && typeof item === "object" && item.type === "video") {
+    var embed = getYouTubeEmbedUrl(item.src);
+    var media = document.createElement(embed ? "iframe" : "video");
+    media.src = embed || item.src;
+    if (embed) {
+      media.title = "فيديو المنتج";
+      media.allowFullscreen = true;
+    } else {
+      media.controls = true;
+      media.playsInline = true;
+    }
+    video.appendChild(media);
+    video.hidden = false;
+  } else if (item) {
+    img.src = item;
+    img.alt = currentProduct ? currentProduct.name : "";
+    img.hidden = false;
   }
+  count.textContent = (galleryIndex + 1) + "/" + galleryImages.length;
+  count.hidden = !window.matchMedia("(max-width: 768px)").matches || galleryImages.length < 2;
+}
 
-  document.getElementById("pdLightboxImg").src = item;
+function openLightbox() {
+  var item = galleryImages[galleryIndex];
+  var mobile = window.matchMedia("(max-width: 768px)").matches;
+  if (!item || (!mobile && typeof item === "object")) return;
+  renderLightboxContent();
   document.body.classList.add("modal-open");
+  document.getElementById("closeLightbox").focus({ preventScroll: true });
   lockOrUnlockScroll();
 }
 
 function closeLightbox() {
-  var lightboxOverlay = document.getElementById("lightboxOverlay");
-
-  if (lightboxOverlay) {
-    lightboxOverlay.classList.remove("active");
-  }
-
+  if (!document.body.classList.contains("modal-open")) return;
+  document.getElementById("pdLightboxVideo").innerHTML = "";
   document.body.classList.remove("modal-open");
-
   lockOrUnlockScroll();
+  var main = document.getElementById("pdMainImageBtn");
+  if (main) main.focus({ preventScroll: true });
 }
 
+function initMobileGallery() {
+  var main = document.getElementById("pdMainImageBtn");
+  var box = document.getElementById("pdLightbox");
+  var mobile = window.matchMedia("(max-width: 768px)");
+  function enableSwipe(element, inLightbox) {
+    var startX = 0, startY = 0, suppressClick = false;
+    element.addEventListener("touchstart", function (event) {
+      if (!mobile.matches || event.touches.length !== 1) return;
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+      suppressClick = false;
+    }, { passive: true });
+    element.addEventListener("touchend", function (event) {
+      if (!mobile.matches || !event.changedTouches.length) return;
+      var dx = event.changedTouches[0].clientX - startX;
+      var dy = event.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+      suppressClick = true;
+      if (event.cancelable) event.preventDefault();
+      moveGallery(dx < 0 ? 1 : -1);
+      if (inLightbox) renderLightboxContent();
+    }, { passive: false });
+    element.addEventListener("click", function (event) {
+      if (!suppressClick) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+  }
+  enableSwipe(main, false);
+  enableSwipe(box, true);
+  box.addEventListener("click", function (event) {
+    if (!mobile.matches) return;
+    if (event.target === box || event.target.id === "pdLightboxImg") closeLightbox();
+  });
+  box.addEventListener("wheel", function (event) {
+    if (!mobile.matches || Math.abs(event.deltaX) < 25) return;
+    moveGallery(event.deltaX > 0 ? 1 : -1);
+    renderLightboxContent();
+  }, { passive: true });
+  document.addEventListener("keydown", function (event) {
+    if (!document.body.classList.contains("modal-open")) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    moveGallery(event.key === "ArrowLeft" ? 1 : -1);
+    renderLightboxContent();
+  });
+}
+/*end */
   // ------------------------------------------------------------------
   // السعر والتوفر
   // ------------------------------------------------------------------
@@ -350,7 +443,44 @@ function closeLightbox() {
     });
   }
 
-  function renderReviews(product) {
+    function setupReviewPagination(body) {
+    var list = body.querySelector(".pd-reviews-list");
+    if (!list) return;
+    var reviews = Array.prototype.slice.call(list.children);
+    if (reviews.length <= 5) return;
+    list.id = "pdReviewList";
+    var extra = reviews.slice(5);
+    extra.forEach(function (review) { review.hidden = true; });
+
+    var preview = document.createElement("div");
+    preview.className = "pd-review-preview";
+    preview.setAttribute("aria-hidden", "true");
+    preview.inert = true;
+    var copy = extra[0].cloneNode(true);
+    copy.querySelectorAll("button, a, input, textarea, [id]").forEach(function (el) {
+      if (el.matches("button, a, input, textarea")) el.remove();
+      else el.removeAttribute("id");
+    });
+    preview.appendChild(copy);
+
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "pd-reviews-toggle";
+    toggle.textContent = "عرض المزيد";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", list.id);
+    list.insertAdjacentElement("afterend", preview);
+    preview.insertAdjacentElement("afterend", toggle);
+    toggle.addEventListener("click", function () {
+      var expanded = toggle.getAttribute("aria-expanded") === "true";
+      extra.forEach(function (review) { review.hidden = expanded; });
+      preview.hidden = !expanded;
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      toggle.textContent = expanded ? "عرض المزيد" : "عرض أقل";
+      if (expanded) list.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+function renderReviews(product) {
     var body = document.getElementById("pdReviewsBody");
     var ratingWrap = document.getElementById("pdRating");
     var officialReviews = product.reviews || [];
@@ -416,6 +546,8 @@ function closeLightbox() {
         '<p class="pd-reviews-empty-sub" style="margin-bottom:16px;">تقييمك وصل لصاحب المتجر وهيظهر لباقي الزوار بعد المراجعة.</p>' +
         '<div class="pd-reviews-list">' + localHtml + "</div>";
     }
+
+    setupReviewPagination(body);
 
     body.querySelectorAll(".pd-review-delete").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -599,8 +731,7 @@ function closeLightbox() {
     // "اشترِ الآن" بيستخدم نفس نظام السلة والتحقق عبر واتساب —
     // بيضيف المنتج للسلة الحالية ثم يفتح واتساب فورًا بنفس رسالة السلة.
     buyBtn.addEventListener("click", function () {
-      addToCart(product.id, currentQty);
-      checkout();
+      startCheckout([{ id: product.id, qty: currentQty }]);
     });
   }
 
@@ -629,7 +760,6 @@ function closeLightbox() {
     document.getElementById("pdTags").innerHTML = productTagsHtml(product);
     document.getElementById("pdName").textContent = product.name;
     document.getElementById("pdShortDesc").textContent = product.description || "";
-    document.getElementById("pdFullDesc").textContent = product.description || "لا يوجد وصف تفصيلي لهذا المنتج بعد.";
 
     renderGallery(product);
     renderPriceRow(product);
@@ -650,7 +780,31 @@ function closeLightbox() {
   // ------------------------------------------------------------------
   // أحداث خاصة بالصفحة
   // ------------------------------------------------------------------
+  function moveGallery(direction) {
+    if (galleryImages.length < 2) return;
+    var next = galleryIndex;
+    for (var i = 0; i < galleryImages.length; i++) {
+      next = (next + direction + galleryImages.length) % galleryImages.length;
+      if (document.querySelector('.pd-thumb[data-index="' + next + '"]')) break;
+    }
+    setMainImage(next);
+    revealActiveThumb(next);
+  }
+
   function initPageEvents() {
+    initMobileGallery();
+    var prev = document.getElementById("pdStagePrev");
+    var next = document.getElementById("pdStageNext");
+    if (prev) prev.addEventListener("click", function () { moveGallery(1); });
+    if (next) next.addEventListener("click", function () { moveGallery(-1); });
+    var gallery = document.querySelector(".pd-gallery");
+    if (gallery) gallery.addEventListener("keydown", function (event) {
+      if (event.target.closest("video, iframe")) return;
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        moveGallery(event.key === "ArrowRight" ? 1 : -1);
+      }
+    });
     var mainImageBtn = document.getElementById("pdMainImageBtn");
     if (mainImageBtn) mainImageBtn.addEventListener("click", openLightbox);
 

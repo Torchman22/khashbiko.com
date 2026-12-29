@@ -349,6 +349,7 @@
   // نقطة البداية
   // ------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", function () {
+
     renderCategoryFilters();
     renderCategoryGrid();
     renderProducts();

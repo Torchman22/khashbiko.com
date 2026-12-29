@@ -204,6 +204,7 @@ function renderCart() {
 }
 
 function openCart() {
+  if (typeof renderCustomerOrders === "function") renderCustomerOrders();
   document.body.classList.add("cart-open");
   lockOrUnlockScroll();
 }
@@ -224,14 +225,7 @@ function buildWhatsappMessage() {
   return lines.join("\n");
 }
 
-function checkout() {
-  if (cart.length === 0) return;
-  var number = (typeof SITE_CONFIG !== "undefined" && SITE_CONFIG.whatsappNumber) || "";
-  var message = buildWhatsappMessage();
-  var url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
-  window.open(url, "_blank", "noopener");
-}
-
+function checkout() { if (cart.length) startCheckout(); }
 // ------------------------------------------------------------------
 // القائمة على الموبايل
 // ------------------------------------------------------------------

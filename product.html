@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-
-  <!--google Analytics code-->
+ 
+<!--google Analytics code-->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DFH8B3LX7"></script>
 <script>
@@ -12,13 +12,13 @@
 
   gtag('config', 'G-6DFH8B3LX7');
 </script>
-  
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>تفاصيل المنتج | خشبيكو</title>
-<meta name="description" content="تفاصيل المنتج في متجر خشبيكو — مصنوعات خشبية يدوية من خشب طبيعي 100%.">
+<meta name="description" content="تفاصيل المنتج في متجر خشبيكو — منتجات وأدوات عملية للمنزل والمكتب.">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%233E2723'/%3E%3Ccircle cx='50' cy='50' r='33' fill='none' stroke='%23C9A876' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='20' fill='none' stroke='%23C9A876' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,12 +31,7 @@
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a href="index.html" class="logo">
-      <svg class="logo-rings" viewBox="0 0 60 60" width="42" height="42" aria-hidden="true">
-        <circle cx="30" cy="30" r="27" fill="#3E2723"/>
-        <circle cx="30" cy="30" r="20" fill="none" stroke="#C9A876" stroke-width="2"/>
-        <circle cx="30" cy="30" r="13" fill="none" stroke="#C9A876" stroke-width="2"/>
-        <circle cx="30" cy="30" r="6" fill="#C9A876"/>
-      </svg>
+      <svg class="logo-rings" viewBox="0 0 60 60" width="42" height="42" aria-hidden="true"><rect x="3" y="3" width="54" height="54" rx="16" fill="#303030"/><path d="M17 23h26l3 24H14z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M23 23v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
       <span class="logo-text">خشبيكو<small>KHASHBIKO</small></span>
     </a>
 
@@ -51,7 +46,7 @@
         <a href="index.html#home">الرئيسية</a>
         <a href="index.html#products">المنتجات</a>
         <a href="index.html#about">من نحن</a>
-        <a href="index.html#reviews">آراء العملاء</a>
+        <a href="index.html#how-to-order">كيف تطلب؟</a>
         <a href="index.html#contact">تواصل معنا</a>
       </div>
       <div class="nav-panel-footer">
@@ -64,7 +59,7 @@
       </div>
     </nav>
 
-    <div class="header-actions">
+    <div class="header-actions"><button type="button" class="customer-account-btn" id="customerAccountBtn">حسابي</button>
       <button class="cart-btn" id="cartBtn" aria-label="فتح سلة المشتريات">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.4a2 2 0 002 1.6h8.4a2 2 0 002-1.7L21 8H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
         <span class="cart-count" id="cartCount">0</span>
@@ -97,8 +92,8 @@
 <!-- ===== حالة التحميل ===== -->
 <div class="pd-state pd-loading" id="pdLoading">
   <svg class="pd-spinner" viewBox="0 0 60 60" width="48" height="48" aria-hidden="true">
-    <circle cx="30" cy="30" r="24" fill="none" stroke="#E7DCC9" stroke-width="4"/>
-    <circle cx="30" cy="30" r="24" fill="none" stroke="#A9744F" stroke-width="4" stroke-dasharray="60 90" stroke-linecap="round"/>
+    <circle cx="30" cy="30" r="24" fill="none" stroke="#E2E2E2" stroke-width="4"/>
+    <circle cx="30" cy="30" r="24" fill="none" stroke="#555555" stroke-width="4" stroke-dasharray="60 90" stroke-linecap="round"/>
   </svg>
   <p>جاري تحميل المنتج...</p>
 </div>
@@ -106,9 +101,9 @@
 <!-- ===== حالة عدم وجود المنتج ===== -->
 <div class="pd-state pd-not-found" id="pdNotFound" hidden>
   <svg viewBox="0 0 200 200" width="120" height="120" aria-hidden="true">
-    <circle cx="100" cy="100" r="90" fill="none" stroke="#E7DCC9" stroke-width="3"/>
-    <circle cx="100" cy="100" r="60" fill="none" stroke="#C9A876" stroke-width="3"/>
-    <path d="M80 90h40M80 115h40" stroke="#A9744F" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="100" cy="100" r="90" fill="none" stroke="#E2E2E2" stroke-width="3"/>
+    <circle cx="100" cy="100" r="60" fill="none" stroke="#AAAAAA" stroke-width="3"/>
+    <path d="M80 90h40M80 115h40" stroke="#555555" stroke-width="4" stroke-linecap="round"/>
   </svg>
   <h1>المنتج غير موجود</h1>
   <p>يمكن يكون الرابط غير صحيح أو المنتج اتشال من المتجر.</p>
@@ -123,29 +118,38 @@
       <!-- معرض الصور -->
       <div class="pd-gallery">
         <button type="button" class="pd-main-image" id="pdMainImageBtn" aria-label="عرض الوسائط">
-        <img id="pdMainImg" class="pd-main-img" alt="" hidden>
-      
-        <video
-          id="pdMainVideo"
-          class="pd-main-video"
-          controls
-          playsinline
-          preload="metadata"
-          hidden>
-        </video>
-      
-        <iframe
-          id="pdMainYoutube"
-          class="pd-main-youtube"
-          title="فيديو المنتج"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-          hidden>
-        </iframe>
-      
-        <div class="pd-main-icon" id="pdMainIcon"></div>
-      </button>                                                                                                                      
-        <div class="pd-thumbs" id="pdThumbs"></div>
+  <img id="pdMainImg" class="pd-main-img" alt="" hidden>
+
+  <video
+    id="pdMainVideo"
+    class="pd-main-video"
+    controls
+    playsinline
+    preload="metadata"
+    hidden>
+  </video>
+
+  <iframe
+    id="pdMainYoutube"
+    class="pd-main-youtube"
+    title="فيديو المنتج"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+    hidden>
+  </iframe>
+
+  <div class="pd-main-icon" id="pdMainIcon"></div>
+</button>                                                                                                                      
+        <div class="pd-stage-nav" id="pdStageNav" hidden>
+          <button type="button" class="pd-stage-arrow pd-stage-prev" id="pdStagePrev" aria-label="الوسيط التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" class="pd-stage-arrow pd-stage-next" id="pdStageNext" aria-label="الوسيط السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        </div>
+        <div class="pd-mobile-count" id="pdMobileCount" aria-live="polite" hidden></div>
+        <div class="pd-thumb-rail" id="pdThumbRail" hidden>
+          <div class="pd-thumb-viewport" id="pdThumbViewport">
+            <div class="pd-thumbs" id="pdThumbs"></div>
+          </div>
+        </div>
       </div>
 
       <!-- معلومات المنتج -->
@@ -159,7 +163,7 @@
         </div>
 
         <div class="pd-price-row" id="pdPriceRow"></div>
-        <p class="pd-short-desc" id="pdShortDesc"></p>
+        <div class="pd-short-desc" id="pdShortDesc"></div>
         <div class="pd-stock" id="pdStock"></div>
 
         <div class="pd-purchase" id="pdPurchase">
@@ -178,11 +182,6 @@
       </div>
     </div>
 
-    <!-- وصف المنتج -->
-    <section class="pd-section">
-      <h2>وصف المنتج</h2>
-      <p class="pd-full-desc" id="pdFullDesc"></p>
-    </section>
 
     <!-- المواصفات -->
     <section class="pd-section" id="pdSpecsSection" hidden>
@@ -242,7 +241,7 @@
   <div class="container footer-inner">
     <div class="footer-brand">
       <span class="logo-text">خشبيكو<small>KHASHBIKO</small></span>
-      <p>مصنوعات خشبية يدوية بلمسة مصرية أصيلة.</p>
+      <p>متجر للمنتجات والأدوات اليومية المتنوعة.</p>
     </div>
     <div class="footer-links">
       <h4>روابط سريعة</h4>
@@ -280,10 +279,10 @@
     </button>
   </div>
   <div class="cart-items" id="cartItems"></div>
-  <div class="cart-footer">
+  <section class="cart-order-history" id="cartOrderHistory" aria-label="الطلبات الحالية"><details><summary>الطلبات الحالية <span class="cart-order-count" id="cartOrderCount">0</span></summary><div id="cartOrderList" class="cart-order-list"></div></details></section><div class="cart-footer">
     <div class="cart-total"><span>الإجمالي</span><strong id="cartTotal">0 ج.م</strong></div>
-    <button class="btn btn-primary btn-block" id="checkoutBtn" disabled>إتمام الطلب عبر واتساب</button>
-    <p class="cart-hint">هيتم فتح واتساب برسالة جاهزة تحتوي على طلبك، وتقدر تأكده مباشرة مع فريقنا.</p>
+    <button class="btn btn-primary btn-block" id="checkoutBtn" disabled>مراجعة الطلب</button>
+    <p class="cart-hint">راجع بيانات التوصيل ووسيلة الدفع ثم أرسل الطلب للمتجر.</p>
     <p class="form-note" id="cartEmptyNote"></p>
   </div>
 </aside>
@@ -295,6 +294,8 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
   <img id="pdLightboxImg" src="" alt="">
+  <div class="pd-lightbox-video" id="pdLightboxVideo" hidden></div>
+  <div class="pd-lightbox-count" id="pdLightboxCount" aria-live="polite" hidden></div>
 </div>
 
 <!-- Toast -->
@@ -307,6 +308,7 @@
 <script src="assets/js/announcements-data.js"></script>
 <script src="assets/js/announcement-bar.js"></script>
 <script src="assets/js/site-common.js"></script>
+<script src="assets/js/customer-checkout.js"></script>
 <script src="assets/js/product-page.js"></script>
 </body>
 </html>
