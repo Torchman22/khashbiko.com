@@ -9,7 +9,8 @@ const PRODUCT_CATEGORIES = [
   { id: "kitchen", label: "المطبخ", icon: "kitchen" },
   { id: "decor", label: "الديكور", icon: "decor" },
   { id: "gifts", label: "الهدايا", icon: "gifts" },
-  { id: "office", label: "المكتب", icon: "office" }
+  { id: "office", label: "المكتب", icon: "office" },
+  { id: "pet-supplies", label: "ادوات للحيوانات", icon: "generic" }
 ];
 
 const PRODUCTS = [
@@ -79,6 +80,23 @@ const PRODUCTS = [
     reviews: [{"name":"سارة محمد","rating":5,"comment":"حلوة جدا وسهلة في الاستخدام، والعجين بيطلع متساوي","date":"2026-08-03"},{"name":"أميرة أحمد","rating":5,"comment":"الخامة كويسة جدا والمكبس بيسهل فرد العجين بشكل كبير","date":"2026-08-07"},{"name":"محمود علي","rating":4,"comment":"عملية جدا، وحجمها كويس مش صغير زي معظم المواقع","date":"2026-08-11"},{"name":"نور خالد","rating":5,"comment":"استخدمتها لعمل التورتيلا وكانت النتيجة جميلة جدا","date":"2026-08-15"},{"name":"منى حسن","rating":5,"comment":"الخشب شكله حلو والمكبس سهل ومش محتاج مجهود كبير","date":"2026-08-18"},{"name":"أحمد سامي","rating":5,"comment":"كويسة جدا للاستخدام في البيت، خاصة مع كميات المعجنات الكبيرة","date":"2026-08-21"},{"name":"هبة محمود","rating":5,"comment":"عجبتني جدا، بتساعد على فرد العجين بسرعة وبسمك متساوي","date":"2026-08-24"},{"name":"كريم محمد","rating":4,"comment":"المنتج عملي والخشب كويس، لكن كنت أفضل تشطيب أنعم شوية","date":"2026-08-27"},{"name":"دعاء أحمد","rating":5,"comment":"مناسبة جدا للتورتيلا والعجين الصغير، وسهلة التنظيف","date":"2026-08-29"},{"name":"إسلام حسن","rating":5,"comment":"حاملها ومقبضها مريحين في الاستخدام، والنتيجة كويسة جدا","date":"2026-09-02"},{"name":"مي أحمد","rating":4,"comment":"جميلة وعملية، بس مع العجين السميك محتاجة ضغط أكتر","date":"2026-09-08"},{"name":"عمر محمود","rating":5,"comment":"منتج بسيط لكنه مفيد جدا، خصوصا لو بتعمل تورتيلا في البيت","date":"2026-09-15"},{"name":"رانيا علي","rating":5,"comment":"الخامة ممتازة وشكلها جميل، وفرد العجين بيكون أسهل بكتير","date":"2026-09-22"}],
     icon: "generic",
     badge: "جديد",
+    inStock: true
+  },
+  {
+    id: "p005",
+    name: "لعبة عصا تفاعلية لاستدراج القطط، ذيل فأر محاكي من السيليكون لتدريب ولعب القطط الصغيرة، مستلزمات ألعاب قطط متينة",
+    price: 99,
+    soldCount: 2000,
+    oldPrice: null,
+    categories: ["pet-supplies"],
+    description: "خلّي وقت اللعب مع قطتك أكتر متعة وتفاعل! لعبة ذيل الفأر بتصميم يحاكي حركة الفأر، بتجذب انتباه القطط وتشجعها على المطاردة والقفز واللعب، وبتوفرلك فرصة تقضي معاها وقت ممتع ومليان حركة.\n\nمميزات اللعبة:\n\nتصميم مبتكر على شكل ذيل فأر يجذب انتباه القطط ويحفّز غريزة المطاردة.\n\nمصنوعة من السيليكون المتين لتحمّل الاستخدام المتكرر.\n\nمناسبة للقطط الصغيرة ومحبي اللعب والحركة.\n\nتشجع القطة على النشاط والقفز والتفاعل بدل الملل والخمول.\n\nوسيلة ممتعة لتقوية التفاعل بينك وبين قطتك.\n\nخلّي قطتك تستمتع بوقت لعب مختلف، وشاركها لحظات من المرح والحركة!",
+    image: "assets/images/products/Rat-tail wand for cat play/1.avif",
+    video: null,
+    images: ["assets/images/products/Rat-tail wand for cat play/2.avif","assets/images/products/Rat-tail wand for cat play/3.avif","assets/images/products/Rat-tail wand for cat play/4.avif","assets/images/products/Rat-tail wand for cat play/5.avif","assets/images/products/Rat-tail wand for cat play/6.avif","assets/images/products/Rat-tail wand for cat play/7.avif"],
+    specs: [{"label":"اللون","value":"اللون الزهري"}],
+    reviews: [{"name":"سلمى احمد","rating":5,"comment":"جميلة جدا ومسلية عجبتني والقطة كمان.","date":"2026-12-07"},{"name":"احمد علاء","rating":5,"comment":"منتج جميل","date":"2026-12-05"},{"name":"سارة ممدوح","rating":4,"comment":"جميلة وعجبت القط جدا بس احيانا من كتر اللعب مرهقة","date":"2026-12-01"},{"name":"محمد سلامة","rating":5,"comment":"اداة جميلة القط كان كسول جدا بعد الاداة دي بقى نشيط بشكل ملحوظ","date":"2026-12-25"}],
+    icon: "generic",
+    badge: null,
     inStock: true
   }
 ];
