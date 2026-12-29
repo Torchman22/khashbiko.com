@@ -80,7 +80,7 @@
     var data = read(profileKey, {});
     frame(data.fullName ? "حسابي" : "إنشاء حساب محلي",
       '<form id="customerForm">' + fields() +
-      '<p class="customer-note">تُرسل بيانات الحساب إلى المتجر عبر Formspree وتُحفظ في هذا المتصفح لتعبئتها عند الطلب.</p>' +
+    //'<p class="customer-note">تُرسل بيانات الحساب إلى المتجر عبر Formspree وتُحفظ في هذا المتصفح لتعبئتها عند الطلب.</p>' +
       '<button class="btn btn-primary" type="submit">حفظ البيانات وإرسالها</button>' +
       '<p id="customerError" role="alert"></p></form><div id="customerHistory"></div>' +
       '<button type="button" class="btn btn-ghost" id="customerForget">حذف الحساب والسجل المحلي</button>');
